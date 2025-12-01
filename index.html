@@ -1,0 +1,3531 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLX Year 9 Mathematics | Australian Curriculum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --purple: #8B3FBF;
+            --pink: #E91E8C;
+            --orange: #FF9966;
+            --yellow: #FFE54D;
+            --gold: #FFB347;
+            --light-purple: #A855F7;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--black);
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .flx-logo {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -2px;
+    }
+
+    .flx-gradient {
+        background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline;
+    }
+
+    .flx-gradient-orange {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline;
+    }
+
+    h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 50%, var(--orange) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .tagline {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-top: 15px;
+    }
+
+    .progress-container {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange));
+        width: 0%;
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+    }
+
+    .week-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .unit-btn {
+        padding: 20px;
+        background: var(--card-bg);
+        border: 2px solid transparent;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        font-weight: 600;
+    }
+
+    .unit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 0;
+    }
+
+    .unit-btn:hover::before {
+        opacity: 0.1;
+    }
+
+    .unit-btn:hover {
+        border-color: var(--light-purple);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+    }
+
+    .unit-btn.completed {
+        border-color: var(--pink);
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.1), rgba(233, 30, 140, 0.1));
+    }
+
+    .unit-btn.completed::after {
+        content: "✓";
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        color: var(--pink);
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .unit-btn.active {
+        border-color: var(--orange);
+        background: linear-gradient(135deg, rgba(255, 153, 102, 0.15), rgba(255, 229, 77, 0.15));
+        box-shadow: 0 8px 24px rgba(255, 153, 102, 0.4);
+    }
+
+    .unit-btn.exam-btn {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.2), rgba(233, 30, 140, 0.2));
+        border-color: var(--gold);
+    }
+
+    .unit-btn.exam-btn:hover {
+        border-color: var(--yellow);
+    }
+
+    .unit-btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .unit-content {
+        background: var(--card-bg);
+        padding: 50px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .unit-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(168, 85, 247, 0.3);
+    }
+
+    h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin: 30px 0 15px 0;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+        color: var(--light-purple);
+        margin: 20px 0 10px 0;
+    }
+
+    .study-material {
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.05), rgba(233, 30, 140, 0.05));
+        padding: 30px;
+        border-left: 4px solid var(--light-purple);
+        margin: 25px 0;
+        border-radius: 8px;
+    }
+
+    .example-box {
+        background: rgba(255, 153, 102, 0.1);
+        padding: 25px;
+        border-radius: 12px;
+        margin: 20px 0;
+        border-left: 4px solid var(--orange);
+    }
+
+    .example-box strong {
+        color: var(--gold);
+        font-weight: 600;
+    }
+
+    .key-concept {
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(255, 153, 102, 0.1));
+        padding: 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        border: 1px solid var(--light-purple);
+    }
+
+    .questions-section {
+        margin-top: 50px;
+        padding-top: 40px;
+        border-top: 2px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .question {
+        background: rgba(26, 26, 26, 0.8);
+        padding: 30px;
+        margin: 25px 0;
+        border-radius: 12px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .question:hover {
+        border-color: var(--light-purple);
+        transform: translateX(5px);
+    }
+
+    .question-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.85rem;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .question p {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+        color: var(--text-primary);
+        line-height: 1.7;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid rgba(168, 85, 247, 0.3);
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--pink);
+        box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.1);
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+    .radio-group,
+    .checkbox-group {
+        margin: 18px 0;
+    }
+
+    .radio-option,
+    .checkbox-option {
+        display: block;
+        padding: 14px;
+        margin: 10px 0;
+        background: rgba(168, 85, 247, 0.05);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .radio-option:hover,
+    .checkbox-option:hover {
+        background: rgba(168, 85, 247, 0.1);
+        border-color: var(--light-purple);
+        transform: translateX(5px);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+        margin-right: 12px;
+        cursor: pointer;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        padding: 16px 45px;
+        border: none;
+        border-radius: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+        margin-top: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(233, 30, 140, 0.5);
+    }
+
+    .submit-btn:disabled {
+        background: #333;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .notification {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        padding: 20px 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        display: none;
+        animation: slideIn 0.4s ease;
+        z-index: 1000;
+        font-weight: 600;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    .notification.show {
+        display: block;
+    }
+
+    code {
+        background: rgba(168, 85, 247, 0.15);
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-family: 'Monaco', monospace;
+        font-size: 0.9em;
+        color: var(--light-purple);
+    }
+
+    ul, ol {
+        margin: 15px 0 15px 35px;
+    }
+
+    li {
+        margin: 10px 0;
+        color: var(--text-secondary);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: rgba(26, 26, 26, 0.5);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    th {
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        font-weight: 600;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    tr:hover {
+        background: rgba(168, 85, 247, 0.05);
+    }
+
+    .curriculum-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--orange), var(--yellow));
+        color: var(--black);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    strong {
+        color: var(--gold);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="flx-logo">
+                <span class="flx-gradient">FL</span><span class="flx-gradient-orange">X</span>
+            </div>
+            <h1>Year 9 Mathematics</h1>
+            <p class="subtitle">Australian Curriculum v9.0</p>
+            <p class="tagline">Challenge Equals Opportunity</p>
+        </header>
+
+```
+    <div class="progress-container">
+        <div class="progress-label">
+            <span>Weekly Progress</span>
+            <span id="progressText">0/6 Units Complete</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="week-nav" id="weekNav">
+        <!-- Unit buttons will be generated here -->
+    </div>
+
+    <div id="unitsContainer">
+        <!-- Units will be generated here -->
+    </div>
+
+    <div class="notification" id="notification">
+        Answers submitted successfully! ✓
+    </div>
+</div>
+
+<script>
+    // Configuration - You'll get this URL after creating your Google Form
+    const GOOGLE_FORM_URL = '<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FLX Year 9 Mathematics | Australian Curriculum</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --black: #000000;
+            --purple: #8B3FBF;
+            --pink: #E91E8C;
+            --orange: #FF9966;
+            --yellow: #FFE54D;
+            --gold: #FFB347;
+            --light-purple: #A855F7;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+```
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: var(--black);
+        color: var(--text-primary);
+        line-height: 1.6;
+        min-height: 100vh;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+
+    header {
+        text-align: center;
+        margin-bottom: 60px;
+        position: relative;
+    }
+
+    .flx-logo {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 4rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        letter-spacing: -2px;
+    }
+
+    .flx-gradient {
+        background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline;
+    }
+
+    .flx-gradient-orange {
+        background: linear-gradient(135deg, var(--orange) 0%, var(--yellow) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        display: inline;
+    }
+
+    h1 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2.5rem;
+        margin-bottom: 10px;
+        background: linear-gradient(135deg, var(--purple) 0%, var(--pink) 50%, var(--orange) 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .subtitle {
+        font-size: 1rem;
+        color: var(--gold);
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        font-weight: 600;
+    }
+
+    .tagline {
+        color: var(--text-secondary);
+        font-size: 0.95rem;
+        margin-top: 15px;
+    }
+
+    .progress-container {
+        background: var(--card-bg);
+        padding: 25px;
+        border-radius: 16px;
+        margin-bottom: 40px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .progress-label {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 12px;
+        font-size: 0.9rem;
+        color: var(--text-secondary);
+    }
+
+    .progress-bar {
+        width: 100%;
+        height: 12px;
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--purple), var(--pink), var(--orange));
+        width: 0%;
+        transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        border-radius: 10px;
+        box-shadow: 0 0 20px rgba(168, 85, 247, 0.5);
+    }
+
+    .week-nav {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+        gap: 15px;
+        margin-bottom: 40px;
+    }
+
+    .unit-btn {
+        padding: 20px;
+        background: var(--card-bg);
+        border: 2px solid transparent;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.95rem;
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+        font-weight: 600;
+    }
+
+    .unit-btn::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 0;
+    }
+
+    .unit-btn:hover::before {
+        opacity: 0.1;
+    }
+
+    .unit-btn:hover {
+        border-color: var(--light-purple);
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.3);
+    }
+
+    .unit-btn.completed {
+        border-color: var(--pink);
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.1), rgba(233, 30, 140, 0.1));
+    }
+
+    .unit-btn.completed::after {
+        content: "✓";
+        position: absolute;
+        top: 8px;
+        right: 12px;
+        color: var(--pink);
+        font-size: 1.3rem;
+        font-weight: bold;
+    }
+
+    .unit-btn.active {
+        border-color: var(--orange);
+        background: linear-gradient(135deg, rgba(255, 153, 102, 0.15), rgba(255, 229, 77, 0.15));
+        box-shadow: 0 8px 24px rgba(255, 153, 102, 0.4);
+    }
+
+    .unit-btn.exam-btn {
+        grid-column: 1 / -1;
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.2), rgba(233, 30, 140, 0.2));
+        border-color: var(--gold);
+    }
+
+    .unit-btn.exam-btn:hover {
+        border-color: var(--yellow);
+    }
+
+    .unit-btn span {
+        position: relative;
+        z-index: 1;
+    }
+
+    .unit-content {
+        background: var(--card-bg);
+        padding: 50px;
+        border-radius: 16px;
+        margin-bottom: 30px;
+        display: none;
+        animation: fadeIn 0.5s ease;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    .unit-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    h2 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 2rem;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        margin-bottom: 25px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(168, 85, 247, 0.3);
+    }
+
+    h3 {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.5rem;
+        color: var(--gold);
+        margin: 30px 0 15px 0;
+    }
+
+    h4 {
+        font-size: 1.2rem;
+        color: var(--light-purple);
+        margin: 20px 0 10px 0;
+    }
+
+    .study-material {
+        background: linear-gradient(135deg, rgba(139, 63, 191, 0.05), rgba(233, 30, 140, 0.05));
+        padding: 30px;
+        border-left: 4px solid var(--light-purple);
+        margin: 25px 0;
+        border-radius: 8px;
+    }
+
+    .example-box {
+        background: rgba(255, 153, 102, 0.1);
+        padding: 25px;
+        border-radius: 12px;
+        margin: 20px 0;
+        border-left: 4px solid var(--orange);
+    }
+
+    .example-box strong {
+        color: var(--gold);
+        font-weight: 600;
+    }
+
+    .key-concept {
+        background: linear-gradient(135deg, rgba(168, 85, 247, 0.1), rgba(255, 153, 102, 0.1));
+        padding: 20px;
+        border-radius: 12px;
+        margin: 20px 0;
+        border: 1px solid var(--light-purple);
+    }
+
+    .questions-section {
+        margin-top: 50px;
+        padding-top: 40px;
+        border-top: 2px solid rgba(168, 85, 247, 0.3);
+    }
+
+    .question {
+        background: rgba(26, 26, 26, 0.8);
+        padding: 30px;
+        margin: 25px 0;
+        border-radius: 12px;
+        border: 1px solid rgba(168, 85, 247, 0.2);
+        transition: all 0.3s ease;
+    }
+
+    .question:hover {
+        border-color: var(--light-purple);
+        transform: translateX(5px);
+    }
+
+    .question-label {
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 0.85rem;
+        color: var(--gold);
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        margin-bottom: 12px;
+        font-weight: 600;
+    }
+
+    .question p {
+        font-size: 1.1rem;
+        margin-bottom: 18px;
+        color: var(--text-primary);
+        line-height: 1.7;
+    }
+
+    input[type="text"],
+    textarea {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid rgba(168, 85, 247, 0.3);
+        border-radius: 8px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        color: var(--text-primary);
+        transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+        outline: none;
+        border-color: var(--pink);
+        box-shadow: 0 0 0 3px rgba(233, 30, 140, 0.1);
+        background: rgba(0, 0, 0, 0.6);
+    }
+
+    textarea {
+        min-height: 140px;
+        resize: vertical;
+    }
+
+    .radio-group,
+    .checkbox-group {
+        margin: 18px 0;
+    }
+
+    .radio-option,
+    .checkbox-option {
+        display: block;
+        padding: 14px;
+        margin: 10px 0;
+        background: rgba(168, 85, 247, 0.05);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        border: 1px solid transparent;
+    }
+
+    .radio-option:hover,
+    .checkbox-option:hover {
+        background: rgba(168, 85, 247, 0.1);
+        border-color: var(--light-purple);
+        transform: translateX(5px);
+    }
+
+    .radio-option input,
+    .checkbox-option input {
+        margin-right: 12px;
+        cursor: pointer;
+    }
+
+    .submit-btn {
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        padding: 16px 45px;
+        border: none;
+        border-radius: 10px;
+        font-family: 'Space Grotesk', sans-serif;
+        font-size: 1.05rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 8px 24px rgba(168, 85, 247, 0.4);
+        margin-top: 25px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .submit-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 32px rgba(233, 30, 140, 0.5);
+    }
+
+    .submit-btn:disabled {
+        background: #333;
+        cursor: not-allowed;
+        transform: none;
+        box-shadow: none;
+    }
+
+    .notification {
+        position: fixed;
+        top: 30px;
+        right: 30px;
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        padding: 20px 35px;
+        border-radius: 12px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        display: none;
+        animation: slideIn 0.4s ease;
+        z-index: 1000;
+        font-weight: 600;
+    }
+
+    @keyframes slideIn {
+        from { transform: translateX(400px); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+    }
+
+    .notification.show {
+        display: block;
+    }
+
+    code {
+        background: rgba(168, 85, 247, 0.15);
+        padding: 3px 8px;
+        border-radius: 4px;
+        font-family: 'Monaco', monospace;
+        font-size: 0.9em;
+        color: var(--light-purple);
+    }
+
+    ul, ol {
+        margin: 15px 0 15px 35px;
+    }
+
+    li {
+        margin: 10px 0;
+        color: var(--text-secondary);
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 25px 0;
+        background: rgba(26, 26, 26, 0.5);
+        border-radius: 8px;
+        overflow: hidden;
+    }
+
+    th, td {
+        padding: 14px;
+        text-align: left;
+        border-bottom: 1px solid rgba(168, 85, 247, 0.2);
+    }
+
+    th {
+        background: linear-gradient(135deg, var(--purple), var(--pink));
+        color: white;
+        font-weight: 600;
+        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    tr:hover {
+        background: rgba(168, 85, 247, 0.05);
+    }
+
+    .curriculum-badge {
+        display: inline-block;
+        background: linear-gradient(135deg, var(--orange), var(--yellow));
+        color: var(--black);
+        padding: 6px 14px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    strong {
+        color: var(--gold);
+    }
+</style>
+```
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="flx-logo">
+                <span class="flx-gradient">FL</span><span class="flx-gradient-orange">X</span>
+            </div>
+            <h1>Year 9 Mathematics</h1>
+            <p class="subtitle">Australian Curriculum v9.0</p>
+            <p class="tagline">Challenge Equals Opportunity</p>
+        </header>
+
+```
+    <div class="progress-container">
+        <div class="progress-label">
+            <span>Weekly Progress</span>
+            <span id="progressText">0/6 Units Complete</span>
+        </div>
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div class="week-nav" id="weekNav">
+        <!-- Unit buttons will be generated here -->
+    </div>
+
+    <div id="unitsContainer">
+        <!-- Units will be generated here -->
+    </div>
+
+    <div class="notification" id="notification">
+        Answers submitted successfully! ✓
+    </div>
+</div>
+
+<script>
+    // Configuration - You'll get this URL after creating your Google Form
+    const GOOGLE_FORM_URL = 'https://forms.gle/ZnuakVKPLQPivoFJ8';
+    // This will be filled in after you create the form
+
+    const units = [
+        {
+            id: 1,
+            day: "Monday",
+            title: "Unit 1: Rational & Irrational Numbers",
+            content: `
+                <span class="curriculum-badge">AC9M9N01</span>
+                <h2>Rational & Irrational Numbers</h2>
+                
+                <div class="study-material">
+                    <h3>Understanding Number Types</h3>
+                    
+                    <h4>Rational Numbers</h4>
+                    <p>A rational number is any number that can be expressed as a fraction p/q where p and q are integers and q ≠ 0.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Examples of Rational Numbers:</strong>
+                        <ul>
+                            <li>Integers: 5, -3, 0 (can be written as 5/1, -3/1, 0/1)</li>
+                            <li>Terminating decimals: 0.75 (= 3/4), 2.5 (= 5/2)</li>
+                            <li>Recurring decimals: 0.333... (= 1/3), 0.142857142857... (= 1/7)</li>
+                            <li>Fractions: 2/5, -7/8, 22/7</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Irrational Numbers</h4>
+                    <p>An irrational number cannot be expressed as a simple fraction. Its decimal representation is non-terminating and non-recurring.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Examples of Irrational Numbers:</strong>
+                        <ul>
+                            <li>π (pi) ≈ 3.14159265358979...</li>
+                            <li>√2 ≈ 1.41421356237...</li>
+                            <li>√3 ≈ 1.73205080757...</li>
+                            <li>e (Euler's number) ≈ 2.71828182846...</li>
+                            <li>φ (golden ratio) ≈ 1.61803398875...</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Working with Irrational Numbers</h3>
+                    
+                    <h4>Surds</h4>
+                    <p>A surd is an irrational number that can be expressed as a root, such as √2, √3, ∛5.</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Identify whether each number is rational or irrational<br>
+                        a) √16 = 4 → <strong>Rational</strong> (perfect square)<br>
+                        b) √5 → <strong>Irrational</strong> (not a perfect square)<br>
+                        c) 0.25 = 1/4 → <strong>Rational</strong> (terminating decimal)<br>
+                        d) 0.121221222... → <strong>Irrational</strong> (non-recurring pattern)
+                    </div>
+                    
+                    <h4>Simplifying Surds</h4>
+                    <p>To simplify a surd, look for perfect square factors:</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Simplify √50<br>
+                        Solution: √50 = √(25 × 2) = √25 × √2 = <strong>5√2</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Simplify √72<br>
+                        Solution: √72 = √(36 × 2) = √36 × √2 = <strong>6√2</strong>
+                    </div>
+                    
+                    <h4>Operations with Surds</h4>
+                    
+                    <p><strong>Addition and Subtraction:</strong> Only like surds can be combined</p>
+                    <div class="example-box">
+                        <strong>Example 4:</strong> 3√5 + 7√5 = <strong>10√5</strong><br>
+                        <strong>Example 5:</strong> 8√3 - 2√3 = <strong>6√3</strong><br>
+                        But: 2√3 + 5√2 cannot be simplified further (unlike surds)
+                    </div>
+                    
+                    <p><strong>Multiplication:</strong> √a × √b = √(ab)</p>
+                    <div class="example-box">
+                        <strong>Example 6:</strong> √2 × √8 = √16 = <strong>4</strong><br>
+                        <strong>Example 7:</strong> 3√5 × 2√3 = 6√15
+                    </div>
+                    
+                    <h4>Rationalising the Denominator</h4>
+                    <p>We avoid having surds in the denominator by multiplying top and bottom by the surd:</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Rationalise 1/√2<br>
+                        Solution: (1/√2) × (√2/√2) = √2/2
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Rationalise 6/√3<br>
+                        Solution: (6/√3) × (√3/√3) = 6√3/3 = <strong>2√3</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 1 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>Which of the following is an irrational number?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 0.5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) √9
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) √7
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 2/3
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Simplify: √48</p>
+                        <input type="text" name="q2" placeholder="Enter your answer (e.g., 4√3)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Calculate: 5√3 + 2√3</p>
+                        <input type="text" name="q3" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Rationalise the denominator: 8/√2</p>
+                        <input type="text" name="q4" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>Explain why √2 is irrational. Then show all working to simplify: √32 + √50 - √18</p>
+                        <textarea name="q5" placeholder="Write your explanation and show all working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(1)">Submit Unit 1</button>
+                </div>
+            `
+        },
+        {
+            id: 2,
+            day: "Tuesday",
+            title: "Unit 2: Index Laws & Scientific Notation",
+            content: `
+                <span class="curriculum-badge">AC9M9N02 • AC9M9A01</span>
+                <h2>Index Laws & Scientific Notation</h2>
+                
+                <div class="study-material">
+                    <h3>Understanding Indices (Powers)</h3>
+                    <p>An index (or exponent) tells us how many times to multiply a base number by itself.</p>
+                    <p>In the expression 2³, the 2 is the <strong>base</strong> and 3 is the <strong>index</strong> or <strong>exponent</strong>.</p>
+                    <p>2³ = 2 × 2 × 2 = 8</p>
+                    
+                    <h3>The Index Laws</h3>
+                    
+                    <h4>1. Multiplication Law: aᵐ × aⁿ = aᵐ⁺ⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> 2³ × 2⁴ = 2³⁺⁴ = 2⁷ = <strong>128</strong><br>
+                        <strong>Example 2:</strong> x⁵ × x² = <strong>x⁷</strong>
+                    </div>
+                    
+                    <h4>2. Division Law: aᵐ ÷ aⁿ = aᵐ⁻ⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 3:</strong> 5⁶ ÷ 5² = 5⁶⁻² = 5⁴ = <strong>625</strong><br>
+                        <strong>Example 4:</strong> y⁸ ÷ y³ = <strong>y⁵</strong>
+                    </div>
+                    
+                    <h4>3. Power of a Power: (aᵐ)ⁿ = aᵐⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 5:</strong> (3²)³ = 3²ˣ³ = 3⁶ = <strong>729</strong><br>
+                        <strong>Example 6:</strong> (x⁴)² = <strong>x⁸</strong>
+                    </div>
+                    
+                    <h4>4. Power of a Product: (ab)ᵐ = aᵐbᵐ</h4>
+                    <div class="example-box">
+                        <strong>Example 7:</strong> (2x)³ = 2³ × x³ = <strong>8x³</strong><br>
+                        <strong>Example 8:</strong> (3y²)² = 3² × (y²)² = <strong>9y⁴</strong>
+                    </div>
+                    
+                    <h4>5. Zero Index: a⁰ = 1 (where a ≠ 0)</h4>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> 7⁰ = <strong>1</strong><br>
+                        <strong>Example 10:</strong> (5x²)⁰ = <strong>1</strong>
+                    </div>
+                    
+                    <h4>6. Negative Index: a⁻ⁿ = 1/aⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 11:</strong> 2⁻³ = 1/2³ = <strong>1/8</strong><br>
+                        <strong>Example 12:</strong> x⁻⁴ = <strong>1/x⁴</strong><br>
+                        <strong>Example 13:</strong> 5⁻² = 1/5² = <strong>1/25</strong>
+                    </div>
+                    
+                    <h3>Scientific Notation (Standard Form)</h3>
+                    <p>Scientific notation expresses very large or very small numbers as: <strong>a × 10ⁿ</strong></p>
+                    <p>where 1 ≤ a < 10 and n is an integer</p>
+                    
+                    <h4>Writing Numbers in Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 14:</strong> Write 5,600,000 in scientific notation<br>
+                        Solution: Move decimal point 6 places left → <strong>5.6 × 10⁶</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 15:</strong> Write 0.00034 in scientific notation<br>
+                        Solution: Move decimal point 4 places right → <strong>3.4 × 10⁻⁴</strong>
+                    </div>
+                    
+                    <h4>Converting from Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 16:</strong> Write 2.45 × 10⁵ as a normal number<br>
+                        Solution: Move decimal 5 places right → <strong>245,000</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 17:</strong> Write 7.3 × 10⁻³ as a normal number<br>
+                        Solution: Move decimal 3 places left → <strong>0.0073</strong>
+                    </div>
+                    
+                    <h4>Calculations with Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 18:</strong> (3 × 10⁴) × (2 × 10⁵)<br>
+                        Solution: (3 × 2) × 10⁴⁺⁵ = 6 × 10⁹
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 19:</strong> (8 × 10⁷) ÷ (2 × 10³)<br>
+                        Solution: (8 ÷ 2) × 10⁷⁻³ = 4 × 10⁴
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 2 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is the value of 3⁰?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 0
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 1
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 3
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) Undefined
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Simplify: x⁵ × x³</p>
+                        <input type="text" name="q2" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Write 0.000045 in scientific notation</p>
+                        <input type="text" name="q3" placeholder="Enter your answer (e.g., 4.5 × 10⁻⁵)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Calculate: 2⁻³</p>
+                        <input type="text" name="q4" placeholder="Enter your answer as a fraction">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>Simplify the following expression and show all working:<br>
+                        (2x³)² × x⁴ ÷ x⁵<br><br>
+                        Then calculate: (4 × 10⁶) × (3 × 10⁻²) and express your answer in scientific notation.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(2)">Submit Unit 2</button>
+                </div>
+            `
+        },
+        {
+            id: 3,
+            day: "Wednesday",
+            title: "Unit 3: Expanding & Factorising",
+            content: `
+                <span class="curriculum-badge">AC9M9A02</span>
+                <h2>Expanding & Factorising Algebraic Expressions</h2>
+                
+                <div class="study-material">
+                    <h3>Expanding Brackets</h3>
+                    <p>Expanding means removing brackets by multiplying everything inside the bracket by what's outside.</p>
+                    
+                    <h4>Single Brackets</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Expand 3(x + 5)<br>
+                        Solution: 3 × x + 3 × 5 = <strong>3x + 15</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Expand -2(3x - 4)<br>
+                        Solution: -2 × 3x + (-2) × (-4) = <strong>-6x + 8</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Expand x(x + 7)<br>
+                        Solution: x × x + x × 7 = <strong>x² + 7x</strong>
+                    </div>
+                    
+                    <h4>Expanding Binomial Products</h4>
+                    <p>When multiplying two brackets, use the FOIL method: First, Outer, Inner, Last</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> Expand (x + 3)(x + 5)<br>
+                        Solution:<br>
+                        <strong>F</strong>irst: x × x = x²<br>
+                        <strong>O</strong>uter: x × 5 = 5x<br>
+                        <strong>I</strong>nner: 3 × x = 3x<br>
+                        <strong>L</strong>ast: 3 × 5 = 15<br>
+                        Combine: x² + 5x + 3x + 15 = <strong>x² + 8x + 15</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Expand (x - 4)(x + 6)<br>
+                        Solution: x² + 6x - 4x - 24 = <strong>x² + 2x - 24</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> Expand (2x + 3)(x - 5)<br>
+                        Solution: 2x² - 10x + 3x - 15 = <strong>2x² - 7x - 15</strong>
+                    </div>
+                    
+                    <h4>Perfect Squares</h4>
+                    <div class="key-concept">
+                        <strong>Important Patterns:</strong><br>
+                        (a + b)² = a² + 2ab + b²<br>
+                        (a - b)² = a² - 2ab + b²
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Expand (x + 4)²<br>
+                        Solution: x² + 2(x)(4) + 4² = <strong>x² + 8x + 16</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Expand (2x - 3)²<br>
+                        Solution: (2x)² - 2(2x)(3) + 3² = <strong>4x² - 12x + 9</strong>
+                    </div>
+                    
+                    <h3>Factorising</h3>
+                    <p>Factorising is the reverse of expanding - we put brackets back in.</p>
+                    
+                    <h4>Common Factors</h4>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Factorise 6x + 9<br>
+                        Solution: The HCF of 6 and 9 is 3<br>
+                        = <strong>3(2x + 3)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 10:</strong> Factorise 4x² - 8x<br>
+                        Solution: The HCF is 4x<br>
+                        = <strong>4x(x - 2)</strong>
+                    </div>
+                    
+                    <h4>Factorising Monic Quadratics (where coefficient of x² is 1)</h4>
+                    <p>For x² + bx + c, find two numbers that multiply to give c and add to give b</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 11:</strong> Factorise x² + 7x + 12<br>
+                        Solution: Need two numbers that multiply to 12 and add to 7<br>
+                        3 × 4 = 12 and 3 + 4 = 7 ✓<br>
+                        = <strong>(x + 3)(x + 4)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 12:</strong> Factorise x² - 5x + 6<br>
+                        Solution: Need two numbers that multiply to 6 and add to -5<br>
+                        -2 × -3 = 6 and -2 + (-3) = -5 ✓<br>
+                        = <strong>(x - 2)(x - 3)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 13:</strong> Factorise x² + 2x - 15<br>
+                        Solution: Need two numbers that multiply to -15 and add to 2<br>
+                        5 × -3 = -15 and 5 + (-3) = 2 ✓<br>
+                        = <strong>(x + 5)(x - 3)</strong>
+                    </div>
+                    
+                    <h4>Difference of Two Squares</h4>
+                    <div class="key-concept">
+                        <strong>Pattern:</strong> a² - b² = (a + b)(a - b)
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 14:</strong> Factorise x² - 16<br>
+                        Solution: x² - 4² = <strong>(x + 4)(x - 4)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 15:</strong> Factorise 9x² - 25<br>
+                        Solution: (3x)² - 5² = <strong>(3x + 5)(3x - 5)</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 3 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is (x + 2)(x + 3) when expanded?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) x² + 5x + 6
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) x² + 6x + 5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) x² + 5x + 5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 2x + 5
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Expand: (x - 5)²</p>
+                        <input type="text" name="q2" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Factorise: x² + 9x + 20</p>
+                        <input type="text" name="q3" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Factorise: x² - 49</p>
+                        <input type="text" name="q4" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>a) Expand and simplify: (2x + 3)(x - 4) - (x + 2)²<br>
+                        b) Factorise completely: 3x² - 27<br>
+                        Show all working for both parts.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(3)">Submit Unit 3</button>
+                </div>
+            `
+        },
+        {
+            id: 4,
+            day: "Thursday",
+            title: "Unit 4: Linear Equations & Graphing",
+            content: `
+                <span class="curriculum-badge">AC9M9A03 • AC9M9A04</span>
+                <h2>Linear Equations & Graphing</h2>
+                
+                <div class="study-material">
+                    <h3>Solving Linear Equations</h3>
+                    <p>The goal is to get the variable (usually x) by itself on one side of the equals sign.</p>
+                    
+                    <h4>Multi-Step Equations</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Solve 3x + 7 = 22<br>
+                        Solution:<br>
+                        3x + 7 - 7 = 22 - 7 (subtract 7 from both sides)<br>
+                        3x = 15<br>
+                        x = 15 ÷ 3<br>
+                        <strong>x = 5</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Solve 5(2x - 3) = 35<br>
+                        Solution:<br>
+                        10x - 15 = 35 (expand brackets)<br>
+                        10x = 50 (add 15 to both sides)<br>
+                        <strong>x = 5</strong>
+                    </div>
+                    
+                    <h4>Equations with Variables on Both Sides</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Solve 7x - 4 = 3x + 12<br>
+                        Solution:<br>
+                        7x - 3x - 4 = 12 (subtract 3x from both sides)<br>
+                        4x - 4 = 12<br>
+                        4x = 16 (add 4 to both sides)<br>
+                        <strong>x = 4</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> Solve 2(x + 5) = 3(x - 1)<br>
+                        Solution:<br>
+                        2x + 10 = 3x - 3 (expand both sides)<br>
+                        10 + 3 = 3x - 2x (rearrange)<br>
+                        <strong>x = 13</strong>
+                    </div>
+                    
+                    <h3>The Cartesian Plane</h3>
+                    <p>Points are located using coordinates (x, y)</p>
+                    <ul>
+                        <li>x-coordinate: horizontal distance from origin</li>
+                        <li>y-coordinate: vertical distance from origin</li>
+                    </ul>
+                    
+                    <h4>Distance Between Two Points</h4>
+                    <p>For points (x₁, y₁) and (x₂, y₂):</p>
+                    <div class="key-concept">
+                        <strong>Distance Formula:</strong><br>
+                        d = √[(x₂ - x₁)² + (y₂ - y₁)²]
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Find the distance between (2, 3) and (8, 11)<br>
+                        Solution:<br>
+                        d = √[(8 - 2)² + (11 - 3)²]<br>
+                        d = √[6² + 8²]<br>
+                        d = √[36 + 64]<br>
+                        d = √100<br>
+                        <strong>d = 10 units</strong>
+                    </div>
+                    
+                    <h4>Midpoint of a Line Segment</h4>
+                    <div class="key-concept">
+                        <strong>Midpoint Formula:</strong><br>
+                        M = ((x₁ + x₂)/2, (y₁ + y₂)/2)
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> Find the midpoint between (4, 7) and (10, 15)<br>
+                        Solution:<br>
+                        M = ((4 + 10)/2, (7 + 15)/2)<br>
+                        M = (14/2, 22/2)<br>
+                        <strong>M = (7, 11)</strong>
+                    </div>
+                    
+                    <h4>Gradient (Slope) of a Line</h4>
+                    <p>Gradient measures the steepness of a line.</p>
+                    <div class="key-concept">
+                        <strong>Gradient Formula:</strong><br>
+                        m = (y₂ - y₁)/(x₂ - x₁) = rise/run
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Find the gradient between (1, 2) and (5, 10)<br>
+                        Solution:<br>
+                        m = (10 - 2)/(5 - 1)<br>
+                        m = 8/4<br>
+                        <strong>m = 2</strong>
+                    </div>
+                    
+                    <h3>Linear Functions and Graphs</h3>
+                    <p>The general form of a linear equation is: <strong>y = mx + c</strong></p>
+                    <ul>
+                        <li>m = gradient (slope)</li>
+                        <li>c = y-intercept (where line crosses y-axis)</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> For the equation y = 3x - 2:<br>
+                        Gradient (m) = 3<br>
+                        y-intercept (c) = -2<br>
+                        This means the line crosses the y-axis at (0, -2) and has a slope of 3
+                    </div>
+                    
+                    <h4>Graphing Linear Equations</h4>
+                    <p>Method 1: Using gradient and y-intercept</p>
+                    <p>Method 2: Creating a table of values</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Graph y = 2x + 1<br>
+                        <table>
+                            <tr>
+                                <th>x</th>
+                                <th>y = 2x + 1</th>
+                                <th>Point (x, y)</th>
+                            </tr>
+                            <tr>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>(0, 1)</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>(1, 3)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>5</td>
+                                <td>(2, 5)</td>
+                            </tr>
+                        </table>
+                        Plot these points and draw a straight line through them.
+                    </div>
+                    
+                    <h4>Finding the Equation of a Line</h4>
+                    <div class="example-box">
+                        <strong>Example 10:</strong> Find the equation of a line with gradient 4 passing through (2, 5)<br>
+                        Solution:<br>
+                        y = mx + c<br>
+                        5 = 4(2) + c (substitute known values)<br>
+                        5 = 8 + c<br>
+                        c = -3<br>
+                        <strong>y = 4x - 3</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 4 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is the gradient of the line passing through (2, 4) and (6, 12)?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 1
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 2
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 3
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 4
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Solve: 4(x - 3) = 2x + 10</p>
+                        <input type="text" name="q2" placeholder="Enter the value of x">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Find the midpoint between (-2, 5) and (6, -3)</p>
+                        <input type="text" name="q3" placeholder="Enter as coordinates (x, y)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Written Response</div>
+                        <p>Find the distance between points A(3, 4) and B(7, 7). Show all working and give your answer as a simplified surd if necessary.</p>
+                        <textarea name="q4" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>A line has a gradient of -2 and passes through the point (3, 8).<br>
+                        a) Find the equation of the line in the form y = mx + c<br>
+                        b) Does the point (5, 4) lie on this line? Justify your answer.<br>
+                        Show all working.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(4)">Submit Unit 4</button>
+                </div>
+            `
+        },
+        {
+            id: 5,
+            day: "Friday",
+            title: "Unit 5: Pythagoras' Theorem & Trigonometry",
+            content: `
+                <span class="curriculum-badge">AC9M9M03 • AC9M9SP01</span>
+                <h2>Pythagoras' Theorem & Trigonometry</h2>
+                
+                <div class="study-material">
+                    <h3>Pythagoras' Theorem</h3>
+                    <p>In a right-angled triangle, the square of the hypotenuse equals the sum of squares of the other two sides.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Pythagoras' Theorem:</strong><br>
+                        a² + b² = c²<br><br>
+                        where c is the hypotenuse (longest side, opposite the right angle)<br>
+                        and a and b are the other two sides
+                    </div>
+                    
+                    <h4>Finding the Hypotenuse</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> A right triangle has sides of 3 cm and 4 cm. Find the hypotenuse.<br>
+                        Solution:<br>
+                        c² = a² + b²<br>
+                        c² = 3² + 4²<br>
+                        c² = 9 + 16<br>
+                        c² = 25<br>
+                        <strong>c = 5 cm</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Find the hypotenuse when a = 5 cm and b = 12 cm<br>
+                        Solution:<br>
+                        c² = 5² + 12² = 25 + 144 = 169<br>
+                        <strong>c = 13 cm</strong>
+                    </div>
+                    
+                    <h4>Finding a Shorter Side</h4>
+                    <div class="example-box">
+                        <strong>Example 3:</strong> A right triangle has a hypotenuse of 13 cm and one side of 5 cm. Find the other side.<br>
+                        Solution:<br>
+                        a² + b² = c²<br>
+                        a² + 5² = 13²<br>
+                        a² + 25 = 169<br>
+                        a² = 144<br>
+                        <strong>a = 12 cm</strong>
+                    </div>
+                    
+                    <h4>Pythagorean Triples</h4>
+                    <p>Some common sets of whole numbers that satisfy Pythagoras' theorem:</p>
+                    <ul>
+                        <li>3, 4, 5</li>
+                        <li>5, 12, 13</li>
+                        <li>8, 15, 17</li>
+                        <li>7, 24, 25</li>
+                    </ul>
+                    
+                    <h3>Introduction to Trigonometry</h3>
+                    <p>Trigonometry studies the relationships between angles and sides in right-angled triangles.</p>
+                    
+                    <h4>The Three Trigonometric Ratios</h4>
+                    <p>For any angle θ in a right-angled triangle:</p>
+                    
+                    <div class="key-concept">
+                        <strong>sin θ = Opposite/Hypotenuse</strong><br>
+                        <strong>cos θ = Adjacent/Hypotenuse</strong><br>
+                        <strong>tan θ = Opposite/Adjacent</strong><br><br>
+                        Memory aid: <strong>SOH CAH TOA</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> In a right triangle with hypotenuse 10 cm, opposite side 6 cm, and adjacent side 8 cm, find sin θ, cos θ, and tan θ<br>
+                        Solution:<br>
+                        sin θ = 6/10 = <strong>0.6</strong><br>
+                        cos θ = 8/10 = <strong>0.8</strong><br>
+                        tan θ = 6/8 = <strong>0.75</strong>
+                    </div>
+                    
+                    <h4>Finding Sides Using Trigonometry</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Find the length of the opposite side when the hypotenuse is 20 cm and the angle is 30°<br>
+                        Solution:<br>
+                        sin 30° = opposite/20<br>
+                        0.5 = opposite/20<br>
+                        opposite = 20 × 0.5<br>
+                        <strong>opposite = 10 cm</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> The adjacent side is 12 cm and the angle is 45°. Find the opposite side.<br>
+                        Solution:<br>
+                        tan 45° = opposite/12<br>
+                        1 = opposite/12<br>
+                        <strong>opposite = 12 cm</strong>
+                    </div>
+                    
+                    <h4>Finding Angles Using Trigonometry</h4>
+                    <p>Use inverse trig functions: sin⁻¹, cos⁻¹, tan⁻¹ (also written as arcsin, arccos, arctan)</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Find angle θ when opposite = 7 cm and hypotenuse = 14 cm<br>
+                        Solution:<br>
+                        sin θ = 7/14 = 0.5<br>
+                        θ = sin⁻¹(0.5)<br>
+                        <strong>θ = 30°</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Find angle θ when opposite = 5 cm and adjacent = 12 cm<br>
+                        Solution:<br>
+                        tan θ = 5/12<br>
+                        θ = tan⁻¹(5/12)<br>
+                        <strong>θ ≈ 22.6°</strong>
+                    </div>
+                    
+                    <h4>Special Angles</h4>
+                    <p>You should know these exact values:</p>
+                    <table>
+                        <tr>
+                            <th>Angle</th>
+                            <th>sin</th>
+                            <th>cos</th>
+                            <th>tan</th>
+                        </tr>
+                        <tr>
+                            <td>30°</td>
+                            <td>1/2</td>
+                            <td>√3/2</td>
+                            <td>1/√3</td>
+                        </tr>
+                        <tr>
+                            <td>45°</td>
+                            <td>1/√2</td>
+                            <td>1/√2</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>60°</td>
+                            <td>√3/2</td>
+                            <td>1/2</td>
+                            <td>√3</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>Applications</h3>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> A ladder 6 m long leans against a wall, making an angle of 65° with the ground. How high up the wall does the ladder reach?<br>
+                        Solution:<br>
+                        sin 65° = height/6<br>
+                        height = 6 × sin 65°<br>
+                        <strong>height ≈ 5.44 m</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 5 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>A right triangle has sides of 9 cm and 12 cm. What is the length of the hypotenuse?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 15 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 18 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 21 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 3 cm
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>In a right triangle, if sin θ = 0.6 and the hypotenuse is 25 cm, find the length of the opposite side.</p>
+                        <input type="text" name="q2" placeholder="Enter your answer in cm">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>A right triangle has sides of 8 cm and 15 cm. Calculate the length of the hypotenuse.</p>
+                        <input type="text" name="q3" placeholder="Enter your answer in cm">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Written Response</div>
+                        <p>A ramp rises 2 metres over a horizontal distance of 12 metres.<br>
+                        a) Calculate the length of the ramp (to 2 decimal places)<br>
+                        b) Calculate the angle the ramp makes with the ground (to 1 decimal place)<br>
+                        Show all working.</p>
+                        <textarea name="q4" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>From the top of a 50-metre cliff, the angle of depression to a boat is 35°.<br>
+                        a) Draw a labelled diagram of this situation<br>
+                        b) Calculate the horizontal distance from the base of the cliff to the boat<br>
+                        c) Calculate the direct distance from the top of the cliff to the boat<br>
+                        Show all working and round to 2 decimal places.</p>
+                        <textarea name="q5" placeholder="Show diagrams and all working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(5)">Submit Unit 5</button>
+                </div>
+            `
+        },
+        {
+            id: 6,
+            day: "Weekend",
+            title: "Week 1 Exam: Comprehensive Review",
+            isExam: true,
+            content: `
+                <span class="curriculum-badge">Weekly Assessment</span>
+                <h2>Week 1 Examination</h2>
+                
+                <div class="study-material">
+                    <h3>Exam Instructions</h3>
+                    <p>This exam covers all content from Units 1-5:</p>
+                    <ul>
+                        <li>Rational & Irrational Numbers</li>
+                        <li>Index Laws & Scientific Notation</li>
+                        <li>Expanding & Factorising</li>
+                        <li>Linear Equations & Graphing</li>
+                        <li>Pythagoras' Theorem & Trigonometry</li>
+                    </ul>
+                    
+                    <div class="key-concept">
+                        <strong>Exam Rules:</strong><br>
+                        • Answer ALL questions<br>
+                        • Show all working for full marks<br>
+                        • No calculators for Questions 1-5<br>
+                        • Calculator permitted for Questions 6-10<br>
+                        • Time allowed: 90 minutes
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Exam Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice (2 marks)</div>
+                        <p>Which of the following is a rational number?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) √11
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) π
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 0.666... (recurring)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) √7
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 (4 marks)</div>
+                        <p>Simplify the following expressions:<br>
+                        a) √75<br>
+                        b) 3√8 + 2√32</p>
+                        <textarea name="q2" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 (4 marks)</div>
+                        <p>Simplify using index laws:<br>
+                        a) (x⁴)³ × x²<br>
+                        b) (2y³)² ÷ y⁴</p>
+                        <textarea name="q3" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 (3 marks)</div>
+                        <p>The distance from Earth to the Sun is approximately 150,000,000 km.<br>
+                        a) Write this in scientific notation<br>
+                        b) Light travels at 3 × 10⁵ km/s. Calculate how long it takes light from the Sun to reach Earth (in seconds). Give your answer in scientific notation.</p>
+                        <textarea name="q4" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 (5 marks)</div>
+                        <p>a) Expand: (2x - 3)(x + 5)<br>
+                        b) Factorise: x² - 11x + 24<br>
+                        c) Factorise completely: 2x² - 50</p>
+                        <textarea name="q5" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 6 (4 marks)</div>
+                        <p>Solve for x:<br>
+                        a) 5x - 7 = 23<br>
+                        b) 3(x + 4) = 2(x - 1)</p>
+                        <textarea name="q6" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 7 (6 marks)</div>
+                        <p>Points A and B have coordinates A(2, 5) and B(8, 13).<br>
+                        a) Find the distance AB<br>
+                        b) Find the midpoint M of AB<br>
+                        c) Find the gradient of the line AB</p>
+                        <textarea name="q7" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 8 (4 marks)</div>
+                        <p>A line has equation y = 3x - 7.<br>
+                        a) State the gradient<br>
+                        b) State the y-intercept<br>
+                        c) Find the value of y when x = 5<br>
+                        d) Find the value of x when y = 14</p>
+                        <textarea name="q8" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 9 (6 marks)</div>
+                        <p>A right-angled triangle has sides of length 7 cm and 24 cm.<br>
+                        a) Calculate the length of the hypotenuse<br>
+                        b) Find the area of the triangle<br>
+                        c) If the angle opposite the 7 cm side is θ, calculate θ to the nearest degree</p>
+                        <textarea name="q9" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 10 (7 marks)</div>
+                        <p>A surveyor stands 40 metres from the base of a building. The angle of elevation to the top of the building is 52°.<br>
+                        a) Draw a labelled diagram<br>
+                        b) Calculate the height of the building (to 2 decimal places)<br>
+                        c) Calculate the distance from the surveyor to the top of the building (to 2 decimal places)</p>
+                        <textarea name="q10" placeholder="Include diagram and show all working..."></textarea>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(255, 153, 102, 0.1); border-radius: 8px; border-left: 4px solid var(--gold);">
+                        <strong>Total: 45 marks</strong><br>
+                        Expected time: 90 minutes<br>
+                        Remember to show ALL working for full marks!
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(6)">Submit Week 1 Exam</button>
+                </div>
+            `
+        }
+    ];
+
+    let completedUnits = JSON.parse(localStorage.getItem('completedUnits')) || [];
+    let currentUnit = 1;
+
+    function initializeUnits() {
+        const navContainer = document.getElementById('weekNav');
+        const unitsContainer = document.getElementById('unitsContainer');
+        
+        units.forEach(unit => {
+            // Create navigation button
+            const btn = document.createElement('button');
+            btn.className = 'unit-btn';
+            if (unit.isExam) {
+                btn.classList.add('exam-btn');
+            }
+            
+            const dayLabel = document.createElement('div');
+            dayLabel.style.fontSize = '0.75rem';
+            dayLabel.style.color = 'var(--text-secondary)';
+            dayLabel.style.marginBottom = '5px';
+            dayLabel.textContent = unit.day;
+            
+            const titleLabel = document.createElement('div');
+            titleLabel.textContent = unit.title;
+            
+            btn.appendChild(dayLabel);
+            btn.appendChild(titleLabel);
+            
+            if (completedUnits.includes(unit.id)) {
+                btn.classList.add('completed');
+            }
+            if (unit.id === currentUnit) {
+                btn.classList.add('active');
+            }
+            btn.onclick = () => showUnit(unit.id);
+            navContainer.appendChild(btn);
+            
+            // Create unit content
+            const unitDiv = document.createElement('div');
+            unitDiv.className = 'unit-content';
+            unitDiv.id = `unit-${unit.id}`;
+            if (unit.id === currentUnit) {
+                unitDiv.classList.add('active');
+            }
+            unitDiv.innerHTML = unit.content;
+            unitsContainer.appendChild(unitDiv);
+        });
+        
+        updateProgress();
+    }
+
+    function showUnit(unitId) {
+        currentUnit = unitId;
+        
+        // Update unit content visibility
+        document.querySelectorAll('.unit-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.getElementById(`unit-${unitId}`).classList.add('active');
+        
+        // Update button states
+        document.querySelectorAll('.unit-btn').forEach((btn, index) => {
+            btn.classList.remove('active');
+            if (index === unitId - 1) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const percentage = (completedUnits.length / units.length) * 100;
+        progressBar.style.width = percentage + '%';
+        progressText.textContent = `${completedUnits.length}/${units.length} Units Complete`;
+    }
+
+    async function submitUnit(unitId) {
+        const unitElement = document.getElementById(`unit-${unitId}`);
+        const inputs = unitElement.querySelectorAll('input[type="text"], textarea, input[type="radio"]:checked');
+        
+        let answers = {
+            unitId: unitId,
+            unitTitle: units[unitId - 1].title,
+            day: units[unitId - 1].day,
+            studentName: prompt("Enter student name:") || "Student",
+            timestamp: new Date().toISOString(),
+            isExam: units[unitId - 1].isExam || false,
+            responses: []
+        };
+        
+        // Collect answers
+        const questions = unitElement.querySelectorAll('.question');
+        questions.forEach((q, index) => {
+            const questionText = q.querySelector('p').textContent;
+            let answer = '';
+            
+            const textInput = q.querySelector('input[type="text"], textarea');
+            const radioInput = q.querySelector('input[type="radio"]:checked');
+            
+            if (textInput) {
+                answer = textInput.value;
+            } else if (radioInput) {
+                answer = radioInput.value;
+            }
+            
+            answers.responses.push({
+                questionNumber: index + 1,
+                question: questionText,
+                answer: answer
+            });
+        });
+        
+        // Check if all questions are answered
+        const allAnswered = answers.responses.every(r => r.answer.trim() !== '');
+        if (!allAnswered) {
+            alert('Please answer all questions before submitting.');
+            return;
+        }
+        
+        // Create a formatted text summary
+        let summary = `UNIT ${unitId}: ${answers.unitTitle}\n`;
+        summary += `Student: ${answers.studentName}\n`;
+        summary += `Day: ${answers.day}\n`;
+        summary += `Submitted: ${new Date(answers.timestamp).toLocaleString()}\n`;
+        summary += `Is Exam: ${answers.isExam ? 'Yes' : 'No'}\n\n`;
+        
+        answers.responses.forEach(r => {
+            summary += `Q${r.questionNumber}: ${r.question}\n`;
+            summary += `A: ${r.answer}\n\n`;
+        });
+        
+        // Copy to clipboard
+        try {
+            await navigator.clipboard.writeText(summary);
+            
+            // Mark unit as completed
+            if (!completedUnits.includes(unitId)) {
+                completedUnits.push(unitId);
+                localStorage.setItem('completedUnits', JSON.stringify(completedUnits));
+                
+                // Update UI
+                const buttons = document.querySelectorAll('.unit-btn');
+                buttons[unitId - 1].classList.add('completed');
+                updateProgress();
+            }
+            
+            // Show success message with instructions
+            alert(`✅ Answers copied to clipboard!\n\nNext steps:\n1. Open this Google Form: ${GOOGLE_FORM_URL}\n2. Paste your answers (Ctrl+V or Cmd+V)\n3. Submit the form\n\nYour answers are also saved below for backup.`);
+            
+            // Also display answers on page
+            const unitElement = document.getElementById(`unit-${unitId}`);
+            let resultsDiv = unitElement.querySelector('.results-display');
+            if (!resultsDiv) {
+                resultsDiv = document.createElement('div');
+                resultsDiv.className = 'results-display';
+                resultsDiv.style.cssText = `
+                    background: rgba(168, 85, 247, 0.1);
+                    padding: 20px;
+                    margin-top: 20px;
+                    border-radius: 8px;
+                    border: 1px solid var(--light-purple);
+                `;
+                unitElement.querySelector('.questions-section').appendChild(resultsDiv);
+            }
+            resultsDiv.innerHTML = `
+                <h4 style="color: var(--gold); margin-bottom: 10px;">✅ Submitted Successfully</h4>
+                <p style="margin-bottom: 15px; color: var(--text-secondary);">Your answers have been copied. Paste them into the Google Form.</p>
+                <pre style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-size: 0.9rem;">${summary}</pre>
+                <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)" style="background: var(--purple); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">Copy Again</button>
+                <a href="${GOOGLE_FORM_URL}" target="_blank" style="display: inline-block; background: var(--orange); color: white; text-decoration: none; padding: 10px 20px; border-radius: 5px; margin-left: 10px; margin-top: 10px;">Open Google Form</a>
+            `;
+            
+            // Move to next unit if available
+            if (unitId < units.length) {
+                setTimeout(() => {
+                    if (confirm('Would you like to move to the next unit?')) {
+                        showUnit(unitId + 1);
+                    }
+                }, 1000);
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            // Fallback: show the text in an alert
+            alert('Please copy these answers and paste into the Google Form:\n\n' + summary);
+        }
+    }
+
+    // Initialize on page load
+    initializeUnits();
+</script>
+```
+
+</body>
+</html>';
+    // This will be filled in after you create the form
+
+    const units = [
+        {
+            id: 1,
+            day: "Monday",
+            title: "Unit 1: Rational & Irrational Numbers",
+            content: `
+                <span class="curriculum-badge">AC9M9N01</span>
+                <h2>Rational & Irrational Numbers</h2>
+                
+                <div class="study-material">
+                    <h3>Understanding Number Types</h3>
+                    
+                    <h4>Rational Numbers</h4>
+                    <p>A rational number is any number that can be expressed as a fraction p/q where p and q are integers and q ≠ 0.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Examples of Rational Numbers:</strong>
+                        <ul>
+                            <li>Integers: 5, -3, 0 (can be written as 5/1, -3/1, 0/1)</li>
+                            <li>Terminating decimals: 0.75 (= 3/4), 2.5 (= 5/2)</li>
+                            <li>Recurring decimals: 0.333... (= 1/3), 0.142857142857... (= 1/7)</li>
+                            <li>Fractions: 2/5, -7/8, 22/7</li>
+                        </ul>
+                    </div>
+                    
+                    <h4>Irrational Numbers</h4>
+                    <p>An irrational number cannot be expressed as a simple fraction. Its decimal representation is non-terminating and non-recurring.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Examples of Irrational Numbers:</strong>
+                        <ul>
+                            <li>π (pi) ≈ 3.14159265358979...</li>
+                            <li>√2 ≈ 1.41421356237...</li>
+                            <li>√3 ≈ 1.73205080757...</li>
+                            <li>e (Euler's number) ≈ 2.71828182846...</li>
+                            <li>φ (golden ratio) ≈ 1.61803398875...</li>
+                        </ul>
+                    </div>
+                    
+                    <h3>Working with Irrational Numbers</h3>
+                    
+                    <h4>Surds</h4>
+                    <p>A surd is an irrational number that can be expressed as a root, such as √2, √3, ∛5.</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Identify whether each number is rational or irrational<br>
+                        a) √16 = 4 → <strong>Rational</strong> (perfect square)<br>
+                        b) √5 → <strong>Irrational</strong> (not a perfect square)<br>
+                        c) 0.25 = 1/4 → <strong>Rational</strong> (terminating decimal)<br>
+                        d) 0.121221222... → <strong>Irrational</strong> (non-recurring pattern)
+                    </div>
+                    
+                    <h4>Simplifying Surds</h4>
+                    <p>To simplify a surd, look for perfect square factors:</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Simplify √50<br>
+                        Solution: √50 = √(25 × 2) = √25 × √2 = <strong>5√2</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Simplify √72<br>
+                        Solution: √72 = √(36 × 2) = √36 × √2 = <strong>6√2</strong>
+                    </div>
+                    
+                    <h4>Operations with Surds</h4>
+                    
+                    <p><strong>Addition and Subtraction:</strong> Only like surds can be combined</p>
+                    <div class="example-box">
+                        <strong>Example 4:</strong> 3√5 + 7√5 = <strong>10√5</strong><br>
+                        <strong>Example 5:</strong> 8√3 - 2√3 = <strong>6√3</strong><br>
+                        But: 2√3 + 5√2 cannot be simplified further (unlike surds)
+                    </div>
+                    
+                    <p><strong>Multiplication:</strong> √a × √b = √(ab)</p>
+                    <div class="example-box">
+                        <strong>Example 6:</strong> √2 × √8 = √16 = <strong>4</strong><br>
+                        <strong>Example 7:</strong> 3√5 × 2√3 = 6√15
+                    </div>
+                    
+                    <h4>Rationalising the Denominator</h4>
+                    <p>We avoid having surds in the denominator by multiplying top and bottom by the surd:</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Rationalise 1/√2<br>
+                        Solution: (1/√2) × (√2/√2) = √2/2
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Rationalise 6/√3<br>
+                        Solution: (6/√3) × (√3/√3) = 6√3/3 = <strong>2√3</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 1 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>Which of the following is an irrational number?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 0.5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) √9
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) √7
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 2/3
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Simplify: √48</p>
+                        <input type="text" name="q2" placeholder="Enter your answer (e.g., 4√3)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Calculate: 5√3 + 2√3</p>
+                        <input type="text" name="q3" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Rationalise the denominator: 8/√2</p>
+                        <input type="text" name="q4" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>Explain why √2 is irrational. Then show all working to simplify: √32 + √50 - √18</p>
+                        <textarea name="q5" placeholder="Write your explanation and show all working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(1)">Submit Unit 1</button>
+                </div>
+            `
+        },
+        {
+            id: 2,
+            day: "Tuesday",
+            title: "Unit 2: Index Laws & Scientific Notation",
+            content: `
+                <span class="curriculum-badge">AC9M9N02 • AC9M9A01</span>
+                <h2>Index Laws & Scientific Notation</h2>
+                
+                <div class="study-material">
+                    <h3>Understanding Indices (Powers)</h3>
+                    <p>An index (or exponent) tells us how many times to multiply a base number by itself.</p>
+                    <p>In the expression 2³, the 2 is the <strong>base</strong> and 3 is the <strong>index</strong> or <strong>exponent</strong>.</p>
+                    <p>2³ = 2 × 2 × 2 = 8</p>
+                    
+                    <h3>The Index Laws</h3>
+                    
+                    <h4>1. Multiplication Law: aᵐ × aⁿ = aᵐ⁺ⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> 2³ × 2⁴ = 2³⁺⁴ = 2⁷ = <strong>128</strong><br>
+                        <strong>Example 2:</strong> x⁵ × x² = <strong>x⁷</strong>
+                    </div>
+                    
+                    <h4>2. Division Law: aᵐ ÷ aⁿ = aᵐ⁻ⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 3:</strong> 5⁶ ÷ 5² = 5⁶⁻² = 5⁴ = <strong>625</strong><br>
+                        <strong>Example 4:</strong> y⁸ ÷ y³ = <strong>y⁵</strong>
+                    </div>
+                    
+                    <h4>3. Power of a Power: (aᵐ)ⁿ = aᵐⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 5:</strong> (3²)³ = 3²ˣ³ = 3⁶ = <strong>729</strong><br>
+                        <strong>Example 6:</strong> (x⁴)² = <strong>x⁸</strong>
+                    </div>
+                    
+                    <h4>4. Power of a Product: (ab)ᵐ = aᵐbᵐ</h4>
+                    <div class="example-box">
+                        <strong>Example 7:</strong> (2x)³ = 2³ × x³ = <strong>8x³</strong><br>
+                        <strong>Example 8:</strong> (3y²)² = 3² × (y²)² = <strong>9y⁴</strong>
+                    </div>
+                    
+                    <h4>5. Zero Index: a⁰ = 1 (where a ≠ 0)</h4>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> 7⁰ = <strong>1</strong><br>
+                        <strong>Example 10:</strong> (5x²)⁰ = <strong>1</strong>
+                    </div>
+                    
+                    <h4>6. Negative Index: a⁻ⁿ = 1/aⁿ</h4>
+                    <div class="example-box">
+                        <strong>Example 11:</strong> 2⁻³ = 1/2³ = <strong>1/8</strong><br>
+                        <strong>Example 12:</strong> x⁻⁴ = <strong>1/x⁴</strong><br>
+                        <strong>Example 13:</strong> 5⁻² = 1/5² = <strong>1/25</strong>
+                    </div>
+                    
+                    <h3>Scientific Notation (Standard Form)</h3>
+                    <p>Scientific notation expresses very large or very small numbers as: <strong>a × 10ⁿ</strong></p>
+                    <p>where 1 ≤ a < 10 and n is an integer</p>
+                    
+                    <h4>Writing Numbers in Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 14:</strong> Write 5,600,000 in scientific notation<br>
+                        Solution: Move decimal point 6 places left → <strong>5.6 × 10⁶</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 15:</strong> Write 0.00034 in scientific notation<br>
+                        Solution: Move decimal point 4 places right → <strong>3.4 × 10⁻⁴</strong>
+                    </div>
+                    
+                    <h4>Converting from Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 16:</strong> Write 2.45 × 10⁵ as a normal number<br>
+                        Solution: Move decimal 5 places right → <strong>245,000</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 17:</strong> Write 7.3 × 10⁻³ as a normal number<br>
+                        Solution: Move decimal 3 places left → <strong>0.0073</strong>
+                    </div>
+                    
+                    <h4>Calculations with Scientific Notation</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 18:</strong> (3 × 10⁴) × (2 × 10⁵)<br>
+                        Solution: (3 × 2) × 10⁴⁺⁵ = 6 × 10⁹
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 19:</strong> (8 × 10⁷) ÷ (2 × 10³)<br>
+                        Solution: (8 ÷ 2) × 10⁷⁻³ = 4 × 10⁴
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 2 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is the value of 3⁰?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 0
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 1
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 3
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) Undefined
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Simplify: x⁵ × x³</p>
+                        <input type="text" name="q2" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Write 0.000045 in scientific notation</p>
+                        <input type="text" name="q3" placeholder="Enter your answer (e.g., 4.5 × 10⁻⁵)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Calculate: 2⁻³</p>
+                        <input type="text" name="q4" placeholder="Enter your answer as a fraction">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>Simplify the following expression and show all working:<br>
+                        (2x³)² × x⁴ ÷ x⁵<br><br>
+                        Then calculate: (4 × 10⁶) × (3 × 10⁻²) and express your answer in scientific notation.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(2)">Submit Unit 2</button>
+                </div>
+            `
+        },
+        {
+            id: 3,
+            day: "Wednesday",
+            title: "Unit 3: Expanding & Factorising",
+            content: `
+                <span class="curriculum-badge">AC9M9A02</span>
+                <h2>Expanding & Factorising Algebraic Expressions</h2>
+                
+                <div class="study-material">
+                    <h3>Expanding Brackets</h3>
+                    <p>Expanding means removing brackets by multiplying everything inside the bracket by what's outside.</p>
+                    
+                    <h4>Single Brackets</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Expand 3(x + 5)<br>
+                        Solution: 3 × x + 3 × 5 = <strong>3x + 15</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Expand -2(3x - 4)<br>
+                        Solution: -2 × 3x + (-2) × (-4) = <strong>-6x + 8</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Expand x(x + 7)<br>
+                        Solution: x × x + x × 7 = <strong>x² + 7x</strong>
+                    </div>
+                    
+                    <h4>Expanding Binomial Products</h4>
+                    <p>When multiplying two brackets, use the FOIL method: First, Outer, Inner, Last</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> Expand (x + 3)(x + 5)<br>
+                        Solution:<br>
+                        <strong>F</strong>irst: x × x = x²<br>
+                        <strong>O</strong>uter: x × 5 = 5x<br>
+                        <strong>I</strong>nner: 3 × x = 3x<br>
+                        <strong>L</strong>ast: 3 × 5 = 15<br>
+                        Combine: x² + 5x + 3x + 15 = <strong>x² + 8x + 15</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Expand (x - 4)(x + 6)<br>
+                        Solution: x² + 6x - 4x - 24 = <strong>x² + 2x - 24</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> Expand (2x + 3)(x - 5)<br>
+                        Solution: 2x² - 10x + 3x - 15 = <strong>2x² - 7x - 15</strong>
+                    </div>
+                    
+                    <h4>Perfect Squares</h4>
+                    <div class="key-concept">
+                        <strong>Important Patterns:</strong><br>
+                        (a + b)² = a² + 2ab + b²<br>
+                        (a - b)² = a² - 2ab + b²
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Expand (x + 4)²<br>
+                        Solution: x² + 2(x)(4) + 4² = <strong>x² + 8x + 16</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Expand (2x - 3)²<br>
+                        Solution: (2x)² - 2(2x)(3) + 3² = <strong>4x² - 12x + 9</strong>
+                    </div>
+                    
+                    <h3>Factorising</h3>
+                    <p>Factorising is the reverse of expanding - we put brackets back in.</p>
+                    
+                    <h4>Common Factors</h4>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Factorise 6x + 9<br>
+                        Solution: The HCF of 6 and 9 is 3<br>
+                        = <strong>3(2x + 3)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 10:</strong> Factorise 4x² - 8x<br>
+                        Solution: The HCF is 4x<br>
+                        = <strong>4x(x - 2)</strong>
+                    </div>
+                    
+                    <h4>Factorising Monic Quadratics (where coefficient of x² is 1)</h4>
+                    <p>For x² + bx + c, find two numbers that multiply to give c and add to give b</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 11:</strong> Factorise x² + 7x + 12<br>
+                        Solution: Need two numbers that multiply to 12 and add to 7<br>
+                        3 × 4 = 12 and 3 + 4 = 7 ✓<br>
+                        = <strong>(x + 3)(x + 4)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 12:</strong> Factorise x² - 5x + 6<br>
+                        Solution: Need two numbers that multiply to 6 and add to -5<br>
+                        -2 × -3 = 6 and -2 + (-3) = -5 ✓<br>
+                        = <strong>(x - 2)(x - 3)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 13:</strong> Factorise x² + 2x - 15<br>
+                        Solution: Need two numbers that multiply to -15 and add to 2<br>
+                        5 × -3 = -15 and 5 + (-3) = 2 ✓<br>
+                        = <strong>(x + 5)(x - 3)</strong>
+                    </div>
+                    
+                    <h4>Difference of Two Squares</h4>
+                    <div class="key-concept">
+                        <strong>Pattern:</strong> a² - b² = (a + b)(a - b)
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 14:</strong> Factorise x² - 16<br>
+                        Solution: x² - 4² = <strong>(x + 4)(x - 4)</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 15:</strong> Factorise 9x² - 25<br>
+                        Solution: (3x)² - 5² = <strong>(3x + 5)(3x - 5)</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 3 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is (x + 2)(x + 3) when expanded?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) x² + 5x + 6
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) x² + 6x + 5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) x² + 5x + 5
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 2x + 5
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Expand: (x - 5)²</p>
+                        <input type="text" name="q2" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Factorise: x² + 9x + 20</p>
+                        <input type="text" name="q3" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Short Answer</div>
+                        <p>Factorise: x² - 49</p>
+                        <input type="text" name="q4" placeholder="Enter your answer">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>a) Expand and simplify: (2x + 3)(x - 4) - (x + 2)²<br>
+                        b) Factorise completely: 3x² - 27<br>
+                        Show all working for both parts.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(3)">Submit Unit 3</button>
+                </div>
+            `
+        },
+        {
+            id: 4,
+            day: "Thursday",
+            title: "Unit 4: Linear Equations & Graphing",
+            content: `
+                <span class="curriculum-badge">AC9M9A03 • AC9M9A04</span>
+                <h2>Linear Equations & Graphing</h2>
+                
+                <div class="study-material">
+                    <h3>Solving Linear Equations</h3>
+                    <p>The goal is to get the variable (usually x) by itself on one side of the equals sign.</p>
+                    
+                    <h4>Multi-Step Equations</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 1:</strong> Solve 3x + 7 = 22<br>
+                        Solution:<br>
+                        3x + 7 - 7 = 22 - 7 (subtract 7 from both sides)<br>
+                        3x = 15<br>
+                        x = 15 ÷ 3<br>
+                        <strong>x = 5</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Solve 5(2x - 3) = 35<br>
+                        Solution:<br>
+                        10x - 15 = 35 (expand brackets)<br>
+                        10x = 50 (add 15 to both sides)<br>
+                        <strong>x = 5</strong>
+                    </div>
+                    
+                    <h4>Equations with Variables on Both Sides</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 3:</strong> Solve 7x - 4 = 3x + 12<br>
+                        Solution:<br>
+                        7x - 3x - 4 = 12 (subtract 3x from both sides)<br>
+                        4x - 4 = 12<br>
+                        4x = 16 (add 4 to both sides)<br>
+                        <strong>x = 4</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> Solve 2(x + 5) = 3(x - 1)<br>
+                        Solution:<br>
+                        2x + 10 = 3x - 3 (expand both sides)<br>
+                        10 + 3 = 3x - 2x (rearrange)<br>
+                        <strong>x = 13</strong>
+                    </div>
+                    
+                    <h3>The Cartesian Plane</h3>
+                    <p>Points are located using coordinates (x, y)</p>
+                    <ul>
+                        <li>x-coordinate: horizontal distance from origin</li>
+                        <li>y-coordinate: vertical distance from origin</li>
+                    </ul>
+                    
+                    <h4>Distance Between Two Points</h4>
+                    <p>For points (x₁, y₁) and (x₂, y₂):</p>
+                    <div class="key-concept">
+                        <strong>Distance Formula:</strong><br>
+                        d = √[(x₂ - x₁)² + (y₂ - y₁)²]
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Find the distance between (2, 3) and (8, 11)<br>
+                        Solution:<br>
+                        d = √[(8 - 2)² + (11 - 3)²]<br>
+                        d = √[6² + 8²]<br>
+                        d = √[36 + 64]<br>
+                        d = √100<br>
+                        <strong>d = 10 units</strong>
+                    </div>
+                    
+                    <h4>Midpoint of a Line Segment</h4>
+                    <div class="key-concept">
+                        <strong>Midpoint Formula:</strong><br>
+                        M = ((x₁ + x₂)/2, (y₁ + y₂)/2)
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> Find the midpoint between (4, 7) and (10, 15)<br>
+                        Solution:<br>
+                        M = ((4 + 10)/2, (7 + 15)/2)<br>
+                        M = (14/2, 22/2)<br>
+                        <strong>M = (7, 11)</strong>
+                    </div>
+                    
+                    <h4>Gradient (Slope) of a Line</h4>
+                    <p>Gradient measures the steepness of a line.</p>
+                    <div class="key-concept">
+                        <strong>Gradient Formula:</strong><br>
+                        m = (y₂ - y₁)/(x₂ - x₁) = rise/run
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Find the gradient between (1, 2) and (5, 10)<br>
+                        Solution:<br>
+                        m = (10 - 2)/(5 - 1)<br>
+                        m = 8/4<br>
+                        <strong>m = 2</strong>
+                    </div>
+                    
+                    <h3>Linear Functions and Graphs</h3>
+                    <p>The general form of a linear equation is: <strong>y = mx + c</strong></p>
+                    <ul>
+                        <li>m = gradient (slope)</li>
+                        <li>c = y-intercept (where line crosses y-axis)</li>
+                    </ul>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> For the equation y = 3x - 2:<br>
+                        Gradient (m) = 3<br>
+                        y-intercept (c) = -2<br>
+                        This means the line crosses the y-axis at (0, -2) and has a slope of 3
+                    </div>
+                    
+                    <h4>Graphing Linear Equations</h4>
+                    <p>Method 1: Using gradient and y-intercept</p>
+                    <p>Method 2: Creating a table of values</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 9:</strong> Graph y = 2x + 1<br>
+                        <table>
+                            <tr>
+                                <th>x</th>
+                                <th>y = 2x + 1</th>
+                                <th>Point (x, y)</th>
+                            </tr>
+                            <tr>
+                                <td>0</td>
+                                <td>1</td>
+                                <td>(0, 1)</td>
+                            </tr>
+                            <tr>
+                                <td>1</td>
+                                <td>3</td>
+                                <td>(1, 3)</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>5</td>
+                                <td>(2, 5)</td>
+                            </tr>
+                        </table>
+                        Plot these points and draw a straight line through them.
+                    </div>
+                    
+                    <h4>Finding the Equation of a Line</h4>
+                    <div class="example-box">
+                        <strong>Example 10:</strong> Find the equation of a line with gradient 4 passing through (2, 5)<br>
+                        Solution:<br>
+                        y = mx + c<br>
+                        5 = 4(2) + c (substitute known values)<br>
+                        5 = 8 + c<br>
+                        c = -3<br>
+                        <strong>y = 4x - 3</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 4 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>What is the gradient of the line passing through (2, 4) and (6, 12)?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 1
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 2
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 3
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 4
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>Solve: 4(x - 3) = 2x + 10</p>
+                        <input type="text" name="q2" placeholder="Enter the value of x">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>Find the midpoint between (-2, 5) and (6, -3)</p>
+                        <input type="text" name="q3" placeholder="Enter as coordinates (x, y)">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Written Response</div>
+                        <p>Find the distance between points A(3, 4) and B(7, 7). Show all working and give your answer as a simplified surd if necessary.</p>
+                        <textarea name="q4" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>A line has a gradient of -2 and passes through the point (3, 8).<br>
+                        a) Find the equation of the line in the form y = mx + c<br>
+                        b) Does the point (5, 4) lie on this line? Justify your answer.<br>
+                        Show all working.</p>
+                        <textarea name="q5" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(4)">Submit Unit 4</button>
+                </div>
+            `
+        },
+        {
+            id: 5,
+            day: "Friday",
+            title: "Unit 5: Pythagoras' Theorem & Trigonometry",
+            content: `
+                <span class="curriculum-badge">AC9M9M03 • AC9M9SP01</span>
+                <h2>Pythagoras' Theorem & Trigonometry</h2>
+                
+                <div class="study-material">
+                    <h3>Pythagoras' Theorem</h3>
+                    <p>In a right-angled triangle, the square of the hypotenuse equals the sum of squares of the other two sides.</p>
+                    
+                    <div class="key-concept">
+                        <strong>Pythagoras' Theorem:</strong><br>
+                        a² + b² = c²<br><br>
+                        where c is the hypotenuse (longest side, opposite the right angle)<br>
+                        and a and b are the other two sides
+                    </div>
+                    
+                    <h4>Finding the Hypotenuse</h4>
+                    <div class="example-box">
+                        <strong>Example 1:</strong> A right triangle has sides of 3 cm and 4 cm. Find the hypotenuse.<br>
+                        Solution:<br>
+                        c² = a² + b²<br>
+                        c² = 3² + 4²<br>
+                        c² = 9 + 16<br>
+                        c² = 25<br>
+                        <strong>c = 5 cm</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 2:</strong> Find the hypotenuse when a = 5 cm and b = 12 cm<br>
+                        Solution:<br>
+                        c² = 5² + 12² = 25 + 144 = 169<br>
+                        <strong>c = 13 cm</strong>
+                    </div>
+                    
+                    <h4>Finding a Shorter Side</h4>
+                    <div class="example-box">
+                        <strong>Example 3:</strong> A right triangle has a hypotenuse of 13 cm and one side of 5 cm. Find the other side.<br>
+                        Solution:<br>
+                        a² + b² = c²<br>
+                        a² + 5² = 13²<br>
+                        a² + 25 = 169<br>
+                        a² = 144<br>
+                        <strong>a = 12 cm</strong>
+                    </div>
+                    
+                    <h4>Pythagorean Triples</h4>
+                    <p>Some common sets of whole numbers that satisfy Pythagoras' theorem:</p>
+                    <ul>
+                        <li>3, 4, 5</li>
+                        <li>5, 12, 13</li>
+                        <li>8, 15, 17</li>
+                        <li>7, 24, 25</li>
+                    </ul>
+                    
+                    <h3>Introduction to Trigonometry</h3>
+                    <p>Trigonometry studies the relationships between angles and sides in right-angled triangles.</p>
+                    
+                    <h4>The Three Trigonometric Ratios</h4>
+                    <p>For any angle θ in a right-angled triangle:</p>
+                    
+                    <div class="key-concept">
+                        <strong>sin θ = Opposite/Hypotenuse</strong><br>
+                        <strong>cos θ = Adjacent/Hypotenuse</strong><br>
+                        <strong>tan θ = Opposite/Adjacent</strong><br><br>
+                        Memory aid: <strong>SOH CAH TOA</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 4:</strong> In a right triangle with hypotenuse 10 cm, opposite side 6 cm, and adjacent side 8 cm, find sin θ, cos θ, and tan θ<br>
+                        Solution:<br>
+                        sin θ = 6/10 = <strong>0.6</strong><br>
+                        cos θ = 8/10 = <strong>0.8</strong><br>
+                        tan θ = 6/8 = <strong>0.75</strong>
+                    </div>
+                    
+                    <h4>Finding Sides Using Trigonometry</h4>
+                    
+                    <div class="example-box">
+                        <strong>Example 5:</strong> Find the length of the opposite side when the hypotenuse is 20 cm and the angle is 30°<br>
+                        Solution:<br>
+                        sin 30° = opposite/20<br>
+                        0.5 = opposite/20<br>
+                        opposite = 20 × 0.5<br>
+                        <strong>opposite = 10 cm</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 6:</strong> The adjacent side is 12 cm and the angle is 45°. Find the opposite side.<br>
+                        Solution:<br>
+                        tan 45° = opposite/12<br>
+                        1 = opposite/12<br>
+                        <strong>opposite = 12 cm</strong>
+                    </div>
+                    
+                    <h4>Finding Angles Using Trigonometry</h4>
+                    <p>Use inverse trig functions: sin⁻¹, cos⁻¹, tan⁻¹ (also written as arcsin, arccos, arctan)</p>
+                    
+                    <div class="example-box">
+                        <strong>Example 7:</strong> Find angle θ when opposite = 7 cm and hypotenuse = 14 cm<br>
+                        Solution:<br>
+                        sin θ = 7/14 = 0.5<br>
+                        θ = sin⁻¹(0.5)<br>
+                        <strong>θ = 30°</strong>
+                    </div>
+                    
+                    <div class="example-box">
+                        <strong>Example 8:</strong> Find angle θ when opposite = 5 cm and adjacent = 12 cm<br>
+                        Solution:<br>
+                        tan θ = 5/12<br>
+                        θ = tan⁻¹(5/12)<br>
+                        <strong>θ ≈ 22.6°</strong>
+                    </div>
+                    
+                    <h4>Special Angles</h4>
+                    <p>You should know these exact values:</p>
+                    <table>
+                        <tr>
+                            <th>Angle</th>
+                            <th>sin</th>
+                            <th>cos</th>
+                            <th>tan</th>
+                        </tr>
+                        <tr>
+                            <td>30°</td>
+                            <td>1/2</td>
+                            <td>√3/2</td>
+                            <td>1/√3</td>
+                        </tr>
+                        <tr>
+                            <td>45°</td>
+                            <td>1/√2</td>
+                            <td>1/√2</td>
+                            <td>1</td>
+                        </tr>
+                        <tr>
+                            <td>60°</td>
+                            <td>√3/2</td>
+                            <td>1/2</td>
+                            <td>√3</td>
+                        </tr>
+                    </table>
+                    
+                    <h3>Applications</h3>
+                    <div class="example-box">
+                        <strong>Example 9:</strong> A ladder 6 m long leans against a wall, making an angle of 65° with the ground. How high up the wall does the ladder reach?<br>
+                        Solution:<br>
+                        sin 65° = height/6<br>
+                        height = 6 × sin 65°<br>
+                        <strong>height ≈ 5.44 m</strong>
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Unit 5 Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice</div>
+                        <p>A right triangle has sides of 9 cm and 12 cm. What is the length of the hypotenuse?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) 15 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) 18 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 21 cm
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) 3 cm
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 - Short Answer</div>
+                        <p>In a right triangle, if sin θ = 0.6 and the hypotenuse is 25 cm, find the length of the opposite side.</p>
+                        <input type="text" name="q2" placeholder="Enter your answer in cm">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 - Short Answer</div>
+                        <p>A right triangle has sides of 8 cm and 15 cm. Calculate the length of the hypotenuse.</p>
+                        <input type="text" name="q3" placeholder="Enter your answer in cm">
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 - Written Response</div>
+                        <p>A ramp rises 2 metres over a horizontal distance of 12 metres.<br>
+                        a) Calculate the length of the ramp (to 2 decimal places)<br>
+                        b) Calculate the angle the ramp makes with the ground (to 1 decimal place)<br>
+                        Show all working.</p>
+                        <textarea name="q4" placeholder="Show all your working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 - Written Response</div>
+                        <p>From the top of a 50-metre cliff, the angle of depression to a boat is 35°.<br>
+                        a) Draw a labelled diagram of this situation<br>
+                        b) Calculate the horizontal distance from the base of the cliff to the boat<br>
+                        c) Calculate the direct distance from the top of the cliff to the boat<br>
+                        Show all working and round to 2 decimal places.</p>
+                        <textarea name="q5" placeholder="Show diagrams and all working..."></textarea>
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(5)">Submit Unit 5</button>
+                </div>
+            `
+        },
+        {
+            id: 6,
+            day: "Weekend",
+            title: "Week 1 Exam: Comprehensive Review",
+            isExam: true,
+            content: `
+                <span class="curriculum-badge">Weekly Assessment</span>
+                <h2>Week 1 Examination</h2>
+                
+                <div class="study-material">
+                    <h3>Exam Instructions</h3>
+                    <p>This exam covers all content from Units 1-5:</p>
+                    <ul>
+                        <li>Rational & Irrational Numbers</li>
+                        <li>Index Laws & Scientific Notation</li>
+                        <li>Expanding & Factorising</li>
+                        <li>Linear Equations & Graphing</li>
+                        <li>Pythagoras' Theorem & Trigonometry</li>
+                    </ul>
+                    
+                    <div class="key-concept">
+                        <strong>Exam Rules:</strong><br>
+                        • Answer ALL questions<br>
+                        • Show all working for full marks<br>
+                        • No calculators for Questions 1-5<br>
+                        • Calculator permitted for Questions 6-10<br>
+                        • Time allowed: 90 minutes
+                    </div>
+                </div>
+                
+                <div class="questions-section">
+                    <h3>Exam Questions</h3>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 1 - Multiple Choice (2 marks)</div>
+                        <p>Which of the following is a rational number?</p>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="A"> A) √11
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="B"> B) π
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="C"> C) 0.666... (recurring)
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="q1" value="D"> D) √7
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 2 (4 marks)</div>
+                        <p>Simplify the following expressions:<br>
+                        a) √75<br>
+                        b) 3√8 + 2√32</p>
+                        <textarea name="q2" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 3 (4 marks)</div>
+                        <p>Simplify using index laws:<br>
+                        a) (x⁴)³ × x²<br>
+                        b) (2y³)² ÷ y⁴</p>
+                        <textarea name="q3" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 4 (3 marks)</div>
+                        <p>The distance from Earth to the Sun is approximately 150,000,000 km.<br>
+                        a) Write this in scientific notation<br>
+                        b) Light travels at 3 × 10⁵ km/s. Calculate how long it takes light from the Sun to reach Earth (in seconds). Give your answer in scientific notation.</p>
+                        <textarea name="q4" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 5 (5 marks)</div>
+                        <p>a) Expand: (2x - 3)(x + 5)<br>
+                        b) Factorise: x² - 11x + 24<br>
+                        c) Factorise completely: 2x² - 50</p>
+                        <textarea name="q5" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 6 (4 marks)</div>
+                        <p>Solve for x:<br>
+                        a) 5x - 7 = 23<br>
+                        b) 3(x + 4) = 2(x - 1)</p>
+                        <textarea name="q6" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 7 (6 marks)</div>
+                        <p>Points A and B have coordinates A(2, 5) and B(8, 13).<br>
+                        a) Find the distance AB<br>
+                        b) Find the midpoint M of AB<br>
+                        c) Find the gradient of the line AB</p>
+                        <textarea name="q7" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 8 (4 marks)</div>
+                        <p>A line has equation y = 3x - 7.<br>
+                        a) State the gradient<br>
+                        b) State the y-intercept<br>
+                        c) Find the value of y when x = 5<br>
+                        d) Find the value of x when y = 14</p>
+                        <textarea name="q8" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 9 (6 marks)</div>
+                        <p>A right-angled triangle has sides of length 7 cm and 24 cm.<br>
+                        a) Calculate the length of the hypotenuse<br>
+                        b) Find the area of the triangle<br>
+                        c) If the angle opposite the 7 cm side is θ, calculate θ to the nearest degree</p>
+                        <textarea name="q9" placeholder="Show all working..."></textarea>
+                    </div>
+                    
+                    <div class="question">
+                        <div class="question-label">Question 10 (7 marks)</div>
+                        <p>A surveyor stands 40 metres from the base of a building. The angle of elevation to the top of the building is 52°.<br>
+                        a) Draw a labelled diagram<br>
+                        b) Calculate the height of the building (to 2 decimal places)<br>
+                        c) Calculate the distance from the surveyor to the top of the building (to 2 decimal places)</p>
+                        <textarea name="q10" placeholder="Include diagram and show all working..."></textarea>
+                    </div>
+                    
+                    <div style="margin-top: 30px; padding: 20px; background: rgba(255, 153, 102, 0.1); border-radius: 8px; border-left: 4px solid var(--gold);">
+                        <strong>Total: 45 marks</strong><br>
+                        Expected time: 90 minutes<br>
+                        Remember to show ALL working for full marks!
+                    </div>
+                    
+                    <button class="submit-btn" onclick="submitUnit(6)">Submit Week 1 Exam</button>
+                </div>
+            `
+        }
+    ];
+
+    let completedUnits = JSON.parse(localStorage.getItem('completedUnits')) || [];
+    let currentUnit = 1;
+
+    function initializeUnits() {
+        const navContainer = document.getElementById('weekNav');
+        const unitsContainer = document.getElementById('unitsContainer');
+        
+        units.forEach(unit => {
+            // Create navigation button
+            const btn = document.createElement('button');
+            btn.className = 'unit-btn';
+            if (unit.isExam) {
+                btn.classList.add('exam-btn');
+            }
+            
+            const dayLabel = document.createElement('div');
+            dayLabel.style.fontSize = '0.75rem';
+            dayLabel.style.color = 'var(--text-secondary)';
+            dayLabel.style.marginBottom = '5px';
+            dayLabel.textContent = unit.day;
+            
+            const titleLabel = document.createElement('div');
+            titleLabel.textContent = unit.title;
+            
+            btn.appendChild(dayLabel);
+            btn.appendChild(titleLabel);
+            
+            if (completedUnits.includes(unit.id)) {
+                btn.classList.add('completed');
+            }
+            if (unit.id === currentUnit) {
+                btn.classList.add('active');
+            }
+            btn.onclick = () => showUnit(unit.id);
+            navContainer.appendChild(btn);
+            
+            // Create unit content
+            const unitDiv = document.createElement('div');
+            unitDiv.className = 'unit-content';
+            unitDiv.id = `unit-${unit.id}`;
+            if (unit.id === currentUnit) {
+                unitDiv.classList.add('active');
+            }
+            unitDiv.innerHTML = unit.content;
+            unitsContainer.appendChild(unitDiv);
+        });
+        
+        updateProgress();
+    }
+
+    function showUnit(unitId) {
+        currentUnit = unitId;
+        
+        // Update unit content visibility
+        document.querySelectorAll('.unit-content').forEach(content => {
+            content.classList.remove('active');
+        });
+        document.getElementById(`unit-${unitId}`).classList.add('active');
+        
+        // Update button states
+        document.querySelectorAll('.unit-btn').forEach((btn, index) => {
+            btn.classList.remove('active');
+            if (index === unitId - 1) {
+                btn.classList.add('active');
+            }
+        });
+        
+        // Scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateProgress() {
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const percentage = (completedUnits.length / units.length) * 100;
+        progressBar.style.width = percentage + '%';
+        progressText.textContent = `${completedUnits.length}/${units.length} Units Complete`;
+    }
+
+    async function submitUnit(unitId) {
+        const unitElement = document.getElementById(`unit-${unitId}`);
+        const inputs = unitElement.querySelectorAll('input[type="text"], textarea, input[type="radio"]:checked');
+        
+        let answers = {
+            unitId: unitId,
+            unitTitle: units[unitId - 1].title,
+            day: units[unitId - 1].day,
+            studentName: prompt("Enter student name:") || "Student",
+            timestamp: new Date().toISOString(),
+            isExam: units[unitId - 1].isExam || false,
+            responses: []
+        };
+        
+        // Collect answers
+        const questions = unitElement.querySelectorAll('.question');
+        questions.forEach((q, index) => {
+            const questionText = q.querySelector('p').textContent;
+            let answer = '';
+            
+            const textInput = q.querySelector('input[type="text"], textarea');
+            const radioInput = q.querySelector('input[type="radio"]:checked');
+            
+            if (textInput) {
+                answer = textInput.value;
+            } else if (radioInput) {
+                answer = radioInput.value;
+            }
+            
+            answers.responses.push({
+                questionNumber: index + 1,
+                question: questionText,
+                answer: answer
+            });
+        });
+        
+        // Check if all questions are answered
+        const allAnswered = answers.responses.every(r => r.answer.trim() !== '');
+        if (!allAnswered) {
+            alert('Please answer all questions before submitting.');
+            return;
+        }
+        
+        // Create a formatted text summary
+        let summary = `UNIT ${unitId}: ${answers.unitTitle}\n`;
+        summary += `Student: ${answers.studentName}\n`;
+        summary += `Day: ${answers.day}\n`;
+        summary += `Submitted: ${new Date(answers.timestamp).toLocaleString()}\n`;
+        summary += `Is Exam: ${answers.isExam ? 'Yes' : 'No'}\n\n`;
+        
+        answers.responses.forEach(r => {
+            summary += `Q${r.questionNumber}: ${r.question}\n`;
+            summary += `A: ${r.answer}\n\n`;
+        });
+        
+        // Copy to clipboard
+        try {
+            await navigator.clipboard.writeText(summary);
+            
+            // Mark unit as completed
+            if (!completedUnits.includes(unitId)) {
+                completedUnits.push(unitId);
+                localStorage.setItem('completedUnits', JSON.stringify(completedUnits));
+                
+                // Update UI
+                const buttons = document.querySelectorAll('.unit-btn');
+                buttons[unitId - 1].classList.add('completed');
+                updateProgress();
+            }
+            
+            // Show success message with instructions
+            alert(`✅ Answers copied to clipboard!\n\nNext steps:\n1. Open this Google Form: ${GOOGLE_FORM_URL}\n2. Paste your answers (Ctrl+V or Cmd+V)\n3. Submit the form\n\nYour answers are also saved below for backup.`);
+            
+            // Also display answers on page
+            const unitElement = document.getElementById(`unit-${unitId}`);
+            let resultsDiv = unitElement.querySelector('.results-display');
+            if (!resultsDiv) {
+                resultsDiv = document.createElement('div');
+                resultsDiv.className = 'results-display';
+                resultsDiv.style.cssText = `
+                    background: rgba(168, 85, 247, 0.1);
+                    padding: 20px;
+                    margin-top: 20px;
+                    border-radius: 8px;
+                    border: 1px solid var(--light-purple);
+                `;
+                unitElement.querySelector('.questions-section').appendChild(resultsDiv);
+            }
+            resultsDiv.innerHTML = `
+                <h4 style="color: var(--gold); margin-bottom: 10px;">✅ Submitted Successfully</h4>
+                <p style="margin-bottom: 15px; color: var(--text-secondary);">Your answers have been copied. Paste them into the Google Form.</p>
+                <pre style="background: rgba(0,0,0,0.5); padding: 15px; border-radius: 5px; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word; font-size: 0.9rem;">${summary}</pre>
+                <button onclick="navigator.clipboard.writeText(this.previousElementSibling.textContent)" style="background: var(--purple); color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; margin-top: 10px;">Copy Again</button>
+                <a href="${GOOGLE_FORM_URL}" target="_blank" style="display: inline-block; background: var(--orange); color: white; text-decoration: none; padding: 10px 20px; border-radius: 5px; margin-left: 10px; margin-top: 10px;">Open Google Form</a>
+            `;
+            
+            // Move to next unit if available
+            if (unitId < units.length) {
+                setTimeout(() => {
+                    if (confirm('Would you like to move to the next unit?')) {
+                        showUnit(unitId + 1);
+                    }
+                }, 1000);
+            }
+            
+        } catch (error) {
+            console.error('Error:', error);
+            // Fallback: show the text in an alert
+            alert('Please copy these answers and paste into the Google Form:\n\n' + summary);
+        }
+    }
+
+    // Initialize on page load
+    initializeUnits();
+</script>
+```
+
+</body>
+</html>
